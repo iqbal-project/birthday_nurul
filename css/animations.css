@@ -1,0 +1,78 @@
+.slide {
+  display: none;
+  width: 100%;
+  max-width: 520px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.slide.is-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.slide.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.slide.is-leaving {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.interlude {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: linear-gradient(165deg, var(--bg-top), var(--bg-bottom));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  text-align: center;
+}
+
+.interlude.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.interlude p {
+  max-width: 360px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+.shake {
+  animation: shake 0.32s ease;
+}
+
+@keyframes cakeSway {
+  0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+  50% { transform: rotate(1.6deg) translateY(-5px); }
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.12, 0.92) rotate(3deg); }
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  40% { opacity: 0.65; }
+  100% { opacity: 0; transform: translateY(-44px) scale(1.6); }
+}

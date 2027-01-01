@@ -1,0 +1,1129 @@
+/* Slide 1 */
+.otp-card h1 { font-size: 28px; margin-top: 8px; }
+.lead-text { font-size: 14px; line-height: 1.65; color: var(--ink-muted); margin-top: 12px; }
+.format-hint { font-size: 12px; letter-spacing: 0.2em; color: var(--rose-gold); margin-top: 10px; }
+
+.otp-inputs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 20px 0 10px;
+}
+
+.otp-box {
+  height: 48px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--rose-dust);
+  border-radius: 12px;
+  outline: none;
+}
+
+.otp-box:focus {
+  border-color: var(--pink-hover);
+  box-shadow: 0 0 0 3px rgba(244, 167, 185, 0.35);
+}
+
+.error-msg {
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--red-no);
+  margin-bottom: 12px;
+}
+
+/* Slide 2 */
+.hero-heading,
+.birthday-title {
+  font-size: clamp(2rem, 8.2vw, 3.2rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.polaroid-row,
+.polaroid-row--two {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(124px, 1fr)) !important;
+  grid-template-areas:
+    "left right"
+    "cake cake" !important;
+  align-items: end !important;
+  justify-items: center !important;
+  column-gap: 14px !important;
+  row-gap: 8px !important;
+  width: min(94vw, 520px) !important;
+  margin: 0 auto 10px !important;
+}
+
+.polaroid-card {
+  background: #fffdf9;
+  border: 1px solid var(--rose-gold);
+  padding: 7px 7px 14px;
+  border-radius: 10px;
+  box-shadow: 0 12px 26px rgba(145, 72, 96, 0.16);
+  margin: 0;
+}
+
+.polaroid-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  background: #f8dce2;
+}
+
+.polaroid-card figcaption {
+  margin-top: 6px;
+  font-family: "Cormorant Garamond", serif;
+  text-align: center;
+  font-size: clamp(0.85rem, 3.2vw, 1rem);
+  color: var(--ink-muted, #6b4350);
+}
+
+.polaroid-cutout img {
+  background: #fff5f8;
+  object-position: top center;
+}
+
+.polaroid-cutout.is-transparent img {
+  background: transparent;
+}
+
+.polaroid-row .polaroid-left,
+.polaroid-row--two .polaroid-left {
+  grid-area: left !important;
+  width: min(42vw, 178px) !important;
+  margin: 0 !important;
+  transform: rotate(-5deg) translateY(6px) !important;
+  z-index: 2;
+}
+
+.polaroid-row .polaroid-right,
+.polaroid-row--two .polaroid-right {
+  grid-area: right !important;
+  width: min(42vw, 178px) !important;
+  margin: 0 !important;
+  transform: rotate(5deg) translateY(6px) !important;
+  z-index: 2;
+}
+
+.polaroid-row .cake-stage,
+.polaroid-row--two .cake-stage {
+  grid-area: cake !important;
+  position: relative;
+  width: min(78vw, 310px) !important;
+  height: 310px !important;
+  padding-top: 26px !important;
+  overflow: visible !important;
+  display: grid;
+  place-items: end center;
+  perspective: 900px;
+  margin: -10px auto 0 !important;
+  transform: scale(1.08) !important;
+  transform-origin: center bottom !important;
+  z-index: 3;
+}
+
+.photo-3d-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  background: linear-gradient(155deg, #fbe5ea, #f5cfd8);
+  display: grid;
+  place-items: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+.cake-3d {
+  position: relative;
+  width: 224px;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: cakeSway 3.6s ease-in-out infinite;
+}
+
+.cake-topper {
+  position: absolute !important;
+  top: 176px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 0 !important;
+  z-index: 6 !important;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cake-ribbon-tag {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 11px !important;
+  font-weight: 700;
+  color: #8f3b56;
+  background: rgba(255, 248, 250, 0.96) !important;
+  border: 1.5px solid #f2b4c6;
+  border-radius: 999px;
+  padding: 2px 9px !important;
+  box-shadow: 0 4px 10px rgba(143, 59, 86, 0.14);
+}
+
+.cake-star {
+  color: #f4b400;
+  font-size: 14px;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 60, 0.8));
+}
+
+.candle {
+  position: relative;
+  width: 12px;
+  height: 36px;
+  background: repeating-linear-gradient(45deg, #fff, #fff 5px, #f4a7b9 5px, #f4a7b9 10px);
+  border-radius: 4px;
+  z-index: 4;
+}
+
+.flame {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 14px;
+  height: 22px;
+  margin-left: -7px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #fff7c2, #ffae42 65%, #ff6b6b);
+  filter: drop-shadow(0 0 10px rgba(255, 196, 70, 0.95))
+    drop-shadow(0 0 22px rgba(255, 110, 130, 0.65));
+  animation: flameFlicker 0.85s ease-in-out infinite alternate;
+  z-index: 5;
+}
+
+.flame.is-out { display: none; }
+
+.smoke {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: rgba(160, 150, 155, 0.55);
+  opacity: 0;
+}
+
+.smoke.is-active { animation: smokeRise 1.6s ease-out forwards; }
+
+.cake-tier {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px 16px 10px 10px;
+  border-bottom: 4px solid #e695a8;
+  box-shadow:
+    inset 0 8px 0 rgba(255, 253, 249, 0.72),
+    inset 0 -10px 0 rgba(224, 134, 158, 0.35);
+}
+
+.top-tier {
+  width: 152px;
+  height: 64px;
+  background:
+    radial-gradient(circle at 18% 22%, #fff6f8 0 10px, transparent 11px),
+    radial-gradient(circle at 52% 18%, #fff6f8 0 12px, transparent 13px),
+    radial-gradient(circle at 84% 24%, #fff6f8 0 10px, transparent 11px),
+    linear-gradient(180deg, #ffdce5 0%, #f8bfd0 100%);
+}
+
+.bottom-tier {
+  width: 204px;
+  height: 82px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.45) 0 10px,
+      transparent 10px 22px
+    ),
+    linear-gradient(180deg, #f9c6d5 0%, #ee9fb6 100%);
+}
+
+.cake-drip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background:
+    radial-gradient(circle at 10% 10px, #fffdf9 9px, transparent 10px),
+    radial-gradient(circle at 27% 14px, #fffdf9 11px, transparent 12px),
+    radial-gradient(circle at 46% 9px, #fffdf9 8px, transparent 9px),
+    radial-gradient(circle at 66% 15px, #fffdf9 11px, transparent 12px),
+    radial-gradient(circle at 86% 10px, #fffdf9 9px, transparent 10px);
+  pointer-events: none;
+}
+
+.cake-drip--bottom { opacity: 0.85; }
+
+.cake-sprinkles {
+  position: absolute;
+  inset: 16px 8px 10px;
+  background-image:
+    radial-gradient(circle, #ffd166 2px, transparent 2.5px),
+    radial-gradient(circle, #fff 2px, transparent 2.5px),
+    radial-gradient(circle, #ff6b9d 2px, transparent 2.5px),
+    radial-gradient(circle, #9be7d8 2px, transparent 2.5px);
+  background-size: 34px 26px;
+  background-position: 0 0, 12px 10px, 22px 4px, 6px 18px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.cake-berries,
+.cake-bows {
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  letter-spacing: 10px;
+  text-align: center;
+  margin-top: 12px;
+  user-select: none;
+}
+
+.cake-bows {
+  margin-top: 38px;
+  font-size: 14px;
+  letter-spacing: 14px;
+}
+
+.cake-plate {
+  width: 236px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf9, #f3dce3);
+  border: 1px solid #ecc6d2;
+  box-shadow: 0 8px 18px rgba(74, 52, 58, 0.12);
+}
+
+.voice-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.voice-status { font-size: 13px; color: var(--ink-muted); text-align: center; }
+.voice-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+@keyframes flameFlicker {
+  0% { transform: scale(0.95) rotate(-3deg); }
+  100% { transform: scale(1.15) rotate(3deg); }
+}
+
+@media (max-width: 480px) {
+  .polaroid-row,
+  .polaroid-row--two {
+    column-gap: 10px !important;
+    row-gap: 4px !important;
+    width: 95vw !important;
+  }
+
+  .polaroid-row .polaroid-left,
+  .polaroid-row--two .polaroid-left,
+  .polaroid-row .polaroid-right,
+  .polaroid-row--two .polaroid-right {
+    width: min(43vw, 162px) !important;
+    padding: 6px 6px 12px !important;
+  }
+
+  .polaroid-row .cake-stage,
+  .polaroid-row--two .cake-stage {
+    width: min(78vw, 285px) !important;
+    margin-top: -12px !important;
+    transform: scale(1.06) !important;
+  }
+}
+
+/* Festive Layer: Hanya Aktif di Slide 2 Setelah Lilin Padam */
+.festive-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 320ms ease, visibility 320ms ease;
+}
+
+#slide-2.is-blown.is-active .festive-layer,
+#slide-2.is-blown.active .festive-layer,
+body.on-slide-2.candle-blown .festive-layer {
+  opacity: 1;
+  visibility: visible;
+}
+
+.festive-balloon {
+  position: absolute;
+  top: -14vh;
+  width: var(--size, 34px);
+  height: calc(var(--size, 34px) * 1.22);
+  border-radius: 50% 50% 46% 46%;
+  background: var(--color, #f4a4b8);
+  opacity: 0.88;
+  box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.08);
+  animation: balloonFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+  animation-play-state: paused;
+}
+
+.festive-balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 28px;
+  background: rgba(155, 110, 125, 0.45);
+}
+
+.festive-glitter {
+  position: absolute;
+  top: -10vh;
+  width: var(--size, 8px);
+  height: calc(var(--size, 8px) * 1.6);
+  border-radius: 2px;
+  background: var(--color, #ffd166);
+  animation: glitterFall var(--dur, 5.5s) linear var(--delay, 0s) infinite;
+  animation-play-state: paused;
+}
+
+body.on-slide-2.candle-blown .festive-balloon,
+body.on-slide-2.candle-blown .festive-glitter,
+#slide-2.is-blown.is-active .festive-balloon,
+#slide-2.is-blown.is-active .festive-glitter {
+  animation-play-state: running;
+}
+
+@keyframes balloonFall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(-6deg); }
+  50% { transform: translate3d(18px, 55vh, 0) rotate(7deg); }
+  100% { transform: translate3d(-12px, 115vh, 0) rotate(-5deg); }
+}
+
+@keyframes glitterFall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(24px, 112vh, 0) rotate(540deg); opacity: 0.2; }
+}
+
+/* Slide 3 */
+.deck-header { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.deck-counter { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+
+.deck-stage {
+  position: relative;
+  width: min(100%, 350px);
+  height: 410px;
+}
+
+.deck-card {
+  position: absolute;
+  inset: 0;
+  background: #fffdf9;
+  border: 1px solid var(--rose-dust);
+  border-radius: 22px;
+  padding: 12px 12px 18px;
+  box-shadow: var(--shadow-soft);
+  transform-origin: bottom center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.deck-card::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 68px;
+  height: 16px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(244, 167, 185, 0.45);
+  border-radius: 3px;
+  z-index: 4;
+}
+
+.deck-media {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #fbe5ea, #f5cfd8);
+}
+
+.deck-media img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deck-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 4px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.deck-placeholder span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.deck-caption {
+  margin-top: 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.deck-caption small {
+  color: var(--rose-gold);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.deck-card.is-flipped {
+  transform: translateX(-135%) rotate(-22deg) skewY(-8deg) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.deck-controls { display: flex; gap: 10px; }
+
+/* Memory Deck Gesture Layer */
+.memory-deck {
+  position: relative;
+  width: min(88vw, 390px);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  touch-action: pan-y;
+  perspective: 1100px;
+}
+
+.memory-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(60, 28, 40, 0.18);
+  transform-origin: 50% 85%;
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.memory-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.memory-card.is-leaving-left {
+  transform: translate3d(-135%, 10%, 0) rotate(-18deg) !important;
+  opacity: 0;
+}
+
+.memory-card.is-leaving-right {
+  transform: translate3d(135%, 10%, 0) rotate(18deg) !important;
+  opacity: 0;
+}
+
+.memory-caption {
+  margin-top: 14px;
+  text-align: center;
+  transition: opacity 220ms ease, transform 260ms ease;
+}
+
+.memory-caption.is-updating {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Slide 4 */
+.letter-box { position: relative; border: 1.5px solid var(--rose-dust); outline: 1px solid rgba(207, 160, 147, 0.45); outline-offset: -8px; }
+.corner { position: absolute; width: 16px; height: 16px; border-color: var(--rose-gold); border-style: solid; }
+.corner-tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+.corner-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+.corner-bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+.corner-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+.ornament-heart { font-size: 22px; color: var(--rose-gold); margin-bottom: 8px; }
+.letter-text { font-family: "Cormorant Garamond", serif; font-size: 21px; line-height: 1.55; margin-bottom: 22px; }
+.choice-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Slide 5 */
+.video-heading { font-size: 26px; }
+.video-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--rose-dust);
+  box-shadow: var(--shadow-soft);
+  background: #2b1d21;
+}
+
+.video-frame video { width: 100%; max-height: 62dvh; display: block; object-fit: cover; }
+
+.video-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.mini-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 253, 251, 0.88);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.video-caption { font-size: 13px; color: var(--ink-muted); text-align: center; max-width: 380px; }
+
+/* Slide 6: Desain Strip Photobooth Tiket Putih-Pink */
+#slide-6 .booth-card {
+  position: relative;
+  width: min(92vw, 370px) !important;
+  background: #fffaf6 !important;
+  border: 2.5px solid #f2b4c6 !important;
+  border-radius: 26px !important;
+  padding: 20px 16px 18px !important;
+  box-shadow:
+    0 0 0 6px #ffe6ee,
+    0 18px 36px rgba(145, 72, 96, 0.16) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px !important;
+  overflow: hidden;
+}
+
+#slide-6 .booth-header {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed #f2b4c6;
+  text-align: center;
+}
+
+#slide-6 .booth-header::after {
+  content: "🎀  ✦  🍒  ✦  🎀";
+  display: block;
+  font-size: 13px;
+  letter-spacing: 6px;
+  margin-top: 6px;
+  color: #e88aa5;
+}
+
+#slide-6 .booth-title {
+  font-family: "Cormorant Garamond", serif !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  font-style: italic;
+  line-height: 1.05;
+  color: #7d2f48 !important;
+  text-transform: lowercase;
+}
+
+#slide-6 .booth-date {
+  font-size: 11px !important;
+  letter-spacing: 0.18em;
+  color: #b57b8d !important;
+  margin-top: 4px;
+}
+
+#slide-6 .booth-preview-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px !important;
+  border: 2px solid #f2b4c6 !important;
+  overflow: hidden;
+  background: #fde8ef !important;
+}
+
+.booth-video,
+#booth-video,
+#booth-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.countdown-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 56px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(74, 52, 58, 0.25);
+}
+
+.flash-overlay {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.flash-overlay.is-flash { opacity: 0.9; }
+
+#slide-6 .booth-strip-slots {
+  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 12px 10px;
+  background: #fff3f7;
+  border: 1.5px solid #f3c1d0;
+  border-radius: 18px;
+}
+
+#slide-6 .slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3 !important;
+  border-radius: 12px !important;
+  border: 2px solid #f2b4c6 !important;
+  background: #fffdf9 !important;
+  display: grid;
+  place-items: center;
+  color: #c68fa0 !important;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(145, 72, 96, 0.08);
+}
+
+#slide-6 .slot:nth-child(1)::after {
+  content: "🎀";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+#slide-6 .slot:nth-child(2)::after {
+  content: "🎉";
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+#slide-6 .slot:nth-child(3)::after {
+  content: "🍒";
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+#slide-6 .booth-footer-tag {
+  width: 100%;
+  text-align: center;
+  padding-top: 10px;
+  border-top: 2px dashed #f2b4c6;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 700;
+  color: #7d2f48;
+}
+
+.booth-toolbar,
+.booth-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.booth-status {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b4350;
+  margin-top: 4px;
+}
+
+.timer-select {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--rose-dust);
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Mobile Overflow Guard: Special Access Gate & OTP (MMYYYY) */
+html,
+body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+[id*="gate"] > *,
+[class*="gate"] > *,
+[class*="access"] > *,
+.gate-card,
+.access-card,
+.otp-card,
+.card {
+  width: min(92vw, 440px) !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+[class*="otp"] input,
+input[maxlength="1"],
+input[inputmode="numeric"] {
+  min-width: 0 !important;
+  max-width: 52px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 480px) {
+  .otp-card h1 {
+    font-size: clamp(1.35rem, 6.2vw, 2rem) !important;
+    line-height: 1.2 !important;
+    word-break: break-word !important;
+  }
+
+  .otp-box {
+    max-width: 44px !important;
+    height: 44px !important;
+    font-size: 1.05rem !important;
+  }
+}
+
+/* Fix Paksa Posisi Slide 3–6 (Mengalahkan global.css & animations.css) */
+.app-shell {
+  display: block !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding-top: 12px !important;
+  padding-bottom: 32px !important;
+}
+
+#slide-3,
+#slide-4,
+#slide-5,
+#slide-6 {
+  position: relative !important;
+  inset: auto !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 12px 0 28px !important;
+  display: none;
+}
+
+#slide-3.is-active,
+#slide-3.active,
+#slide-3.is-visible,
+#slide-4.is-active,
+#slide-4.active,
+#slide-4.is-visible,
+#slide-5.is-active,
+#slide-5.active,
+#slide-5.is-visible,
+#slide-6.is-active,
+#slide-6.active,
+#slide-6.is-visible {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+}
+
+/* Slide 3: Sembunyikan wadah deck yang kosong & rapatkan tombol */
+#slide-3 #memoryDeck:empty,
+#slide-3 #deck-stage:empty {
+  display: none !important;
+}
+
+#slide-3 .deck-stage,
+#slide-3 .memory-deck {
+  width: min(88vw, 350px) !important;
+  height: min(56dvh, 400px) !important;
+  aspect-ratio: auto !important;
+  margin: 0 auto !important;
+  flex: 0 0 auto !important;
+}
+
+#slide-3 .deck-controls {
+  margin-top: 4px !important;
+  gap: 10px !important;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#slide-3 #btn-to-slide-4 {
+  margin-top: 2px !important;
+}
+
+/* Slide 4: Kotak surat & tombol */
+#slide-4 .letter-box,
+#slide-4 .card {
+  position: relative !important;
+  top: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  width: min(92vw, 420px) !important;
+  margin: 12px auto 0 !important;
+  padding: 24px 18px !important;
+}
+
+#slide-4 .letter-text { margin-bottom: 16px !important; }
+#slide-4 .choice-row { gap: 10px !important; }
+
+/* Slide 5: Video loop & tombol lanjut */
+#slide-5 .video-heading { margin-bottom: 0 !important; }
+#slide-5 .video-frame { width: min(92vw, 420px) !important; margin: 0 auto !important; }
+#slide-5 .video-frame video { max-height: 54dvh !important; }
+#slide-5 .video-caption { margin: 0 auto !important; }
+#slide-5 #btn-to-slide-6 { margin-top: 2px !important; }
+
+/* Slide 6: Desain Strip Photobooth Tiket Pink dengan Lis Merah Menyala */
+#slide-6 .booth-card {
+  position: relative;
+  width: min(94vw, 370px) !important;
+  background: #FFFDF9 !important; /* Krem hangat */
+  border: 3px solid #D61A3C !important; /* Lis merah menyala */
+  border-radius: 26px !important;
+  padding: 18px 14px 16px !important;
+  box-shadow:
+    0 0 0 6px #FCE2E7,
+    0 16px 32px rgba(180, 20, 45, 0.15) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px !important;
+  overflow: hidden;
+}
+
+#slide-6 .booth-header {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0 12px;
+  border-bottom: 2.5px dashed #D61A3C; /* Garis sobekan merah menyala */
+  text-align: center;
+}
+
+#slide-6 .booth-header::before {
+  content: "🎀 ✦ 🍒 ✦ 🎀";
+  display: block;
+  font-size: 13px;
+  letter-spacing: 6px;
+  margin-bottom: 4px;
+  color: #D61A3C;
+}
+
+#slide-6 .booth-title {
+  font-family: "Cormorant Garamond", serif !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  font-style: italic;
+  line-height: 1.1;
+  color: #5A0D21 !important;
+  text-transform: lowercase;
+  text-shadow: 1px 1px 0px #FFF;
+}
+
+#slide-6 .booth-date {
+  font-size: 11px !important;
+  letter-spacing: 0.16em;
+  color: #C40C2E !important;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+#slide-6 .booth-preview-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px !important;
+  border: 2px solid #D61A3C !important;
+  overflow: hidden;
+  background: #FFE5EC !important;
+}
+
+.booth-video,
+#booth-video,
+#booth-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.countdown-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 56px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(90, 13, 33, 0.35);
+}
+
+.flash-overlay {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.flash-overlay.is-flash { opacity: 0.9; }
+
+#slide-6 .booth-strip-slots {
+  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 12px 10px;
+  background: #FDEAF0; /* Latar pink lembut */
+  border: 2px solid #D61A3C; /* Lis merah menyala */
+  border-radius: 18px;
+}
+
+#slide-6 .slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3 !important;
+  border-radius: 12px !important;
+  border: 2.5px solid #D61A3C !important; /* Bingkai slot merah */
+  background: #FFFDF9 !important;
+  display: grid;
+  place-items: center;
+  color: #C40C2E !important;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(214, 26, 60, 0.08);
+}
+
+/* Ornamen ceria di sudut slot */
+#slide-6 .slot:nth-child(1)::after {
+  content: "🎀";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+#slide-6 .slot:nth-child(2)::after {
+  content: "🎉";
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+#slide-6 .slot:nth-child(3)::after {
+  content: "🍒";
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+#slide-6 .booth-footer-tag {
+  width: 100%;
+  text-align: center;
+  padding-top: 10px;
+  border-top: 2.5px dashed #D61A3C; /* Garis sobekan merah menyala */
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 700;
+  color: #5A0D21;
+}
+
+.booth-toolbar,
+.booth-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2px !important;
+}
+
+.booth-status {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #5A0D21;
+  margin-top: 4px;
+}
+
+.timer-select {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid #D61A3C;
+  background: #fff;
+  color: #5A0D21;
+  font-weight: 600;
+}
+
+#slide-6 #btn-restart { margin-top: 2px !important; }

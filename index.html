@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Nurul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/slides.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Layer balon & glitter (hanya aktif di Slide 2 setelah lilin padam) -->
+  <div class="festive-layer" aria-hidden="true">
+    <div class="bunting-row"></div>
+    <div class="balloon-field"></div>
+    <div class="glitter-field"></div>
+  </div>
+
+  <!-- Layar jeda dari Slide 4 ke Slide 5 -->
+  <div id="interlude-overlay" class="interlude" aria-hidden="true">
+    <p id="interlude-text"></p>
+  </div>
+
+  <main class="app-shell">
+    <!-- SLIDE 1: Gerbang Teka-Teki -->
+    <section id="slide-1" class="slide is-active is-visible" data-slide="1">
+      <div class="card otp-card">
+        <span class="eyebrow">SPECIAL ACCESS</span>
+        <h1 class="serif-title">Satu Pertanyaan Kecil Untukmu</h1>
+        <p class="lead-text" id="riddle-text"></p>
+        <p class="format-hint">MMYYYY</p>
+
+        <div class="otp-inputs" id="otp-inputs" role="group" aria-label="Kode 6 digit">
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 1" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 2" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 3" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 4" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 5" />
+          <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 6" />
+        </div>
+
+        <p class="error-msg" id="otp-error" aria-live="polite"></p>
+        <button type="button" class="btn btn-primary" id="btn-unlock">Buka Kejutan</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Foto Kiri/Kanan Atas Kue, Kue 3D & Tiup Lilin -->
+    <section id="slide-2" class="slide slide-festive" data-slide="2">
+      <h1 class="serif-title hero-heading birthday-title">Happy Birthday, Nurul</h1>
+
+      <div class="polaroid-row polaroid-row--two">
+        <figure class="polaroid-card polaroid-left polaroid-cutout">
+          <img
+            src="assets/images/iqbal-cutout.png"
+            alt="Foto Iqbal"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <div class="photo-3d-placeholder">Iqbal</div>
+          <figcaption>tiup lilinya sayang</figcaption>
+        </figure>
+
+        <div class="cake-stage">
+          <div class="cake-3d" id="cake-3d">
+            <div class="cake-topper" aria-hidden="true">
+              <span class="cake-star cake-star--left">✦</span>
+              <span class="cake-ribbon-tag">Happy Birthday</span>
+              <span class="cake-star cake-star--right">✦</span>
+            </div>
+
+            <div class="candle">
+              <div class="flame" id="candle-flame"></div>
+              <div class="smoke" id="candle-smoke"></div>
+            </div>
+
+            <div class="cake-tier top-tier">
+              <div class="cake-drip" aria-hidden="true"></div>
+              <div class="cake-berries" aria-hidden="true">🍓 🍓 🍓</div>
+              <div class="cake-sprinkles" aria-hidden="true"></div>
+            </div>
+
+            <div class="cake-tier bottom-tier">
+              <div class="cake-drip cake-drip--bottom" aria-hidden="true"></div>
+              <div class="cake-bows" aria-hidden="true">🎀 🎀 🎀</div>
+              <div class="cake-sprinkles" aria-hidden="true"></div>
+            </div>
+
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <figure class="polaroid-card polaroid-right" id="photo-3d-frame">
+          <img
+            src="assets/images/nurul-3d.jpg"
+            alt="Foto Nurul"
+            onload="this.nextElementSibling.style.display='none'"
+            onerror="this.style.display='none'"
+          />
+          <div class="photo-3d-placeholder">Nurul</div>
+          <figcaption>iya sayangku</figcaption>
+        </figure>
+      </div>
+
+      <div class="voice-panel">
+        <p class="voice-status" id="voice-status">Ucapkan "I love you Iqbal" untuk meniup lilin</p>
+        <p class="voice-status" id="micStatus" aria-live="polite"></p>
+        <div class="voice-actions">
+          <button type="button" class="btn btn-primary" id="btn-mic">Aktifkan Mic</button>
+          <button type="button" class="btn btn-ghost" id="btn-blow-manual">Tiup Manual</button>
+        </div>
+        <button type="button" class="btn btn-primary is-hidden" id="btn-to-slide-3">Buka Buku Kenangan</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Tumpukan Foto 3D (Page-Flip Deck + Gesture Layer) -->
+    <section id="slide-3" class="slide slide-memories" data-slide="3">
+      <div class="deck-header">
+        <span class="eyebrow">MEMORIES DECK</span>
+        <p class="deck-counter" id="deck-counter">01 / 20</p>
+      </div>
+
+      <div class="deck-stage" id="deck-stage" aria-label="Tumpukan foto kenangan"></div>
+      <div id="memoryDeck" class="memory-deck" aria-live="polite"></div>
+      <p id="memoryCaption" class="memory-caption"></p>
+
+      <div class="deck-controls">
+        <button type="button" class="btn btn-ghost" id="btn-prev-card">Sebelumnya</button>
+        <button type="button" class="btn btn-primary" id="btn-next-card">Geser Halaman</button>
+      </div>
+      <button type="button" class="btn btn-primary is-hidden" id="btn-to-slide-4">Perjalanan Hidup Selanjutnya</button>
+    </section>
+
+    <!-- SLIDE 4: Kotak Romantis 2027 -->
+    <section id="slide-4" class="slide" data-slide="4">
+      <div class="card letter-box" id="letter-box">
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
+
+        <div id="question-state">
+          <div class="ornament-heart" aria-hidden="true">♡</div>
+          <p class="letter-text" id="question-text"></p>
+          <div class="choice-row" id="choice-row">
+            <button type="button" class="btn btn-primary" id="btn-yes">Iya</button>
+            <button type="button" class="btn btn-danger-evasive" id="btn-no">Tidak</button>
+          </div>
+        </div>
+
+        <div id="hope-state" class="is-hidden">
+          <div class="ornament-heart" aria-hidden="true">✦</div>
+          <p class="letter-text" id="hope-text"></p>
+          <button type="button" class="btn btn-primary" id="btn-take-gift">Ambil Hadiah</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Video Loop 3 Menit -->
+    <section id="slide-5" class="slide" data-slide="5">
+      <h2 class="serif-title video-heading">Sambil Kita Buka Kerangnya...</h2>
+
+      <div class="video-frame">
+        <video
+          id="unboxing-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+        >
+          <source src="assets/video/unboxing-3min.mp4" type="video/mp4" />
+          Video tidak dapat diputar di browser ini.
+        </video>
+      </div>
+
+      <p class="video-caption">Ambil mutiaranya pelan-pelan ya, biar jadi pelengkap liontin yang spesial buat kamu.</p>
+      <button type="button" class="btn btn-primary" id="btn-to-slide-6">Sudah Pakai Kalungnya? Foto Bareng Yuk</button>
+    </section>
+
+    <!-- SLIDE 6: Photobooth 3 Slot Vertikal + Fallback HTTP LAN -->
+    <section id="slide-6" class="slide slide-booth" data-slide="6">
+      <div class="booth-card">
+        <div class="booth-header">
+          <span class="booth-title">happy birthday sayangku</span>
+          <span class="booth-date" id="booth-date"></span>
+        </div>
+
+        <div class="booth-preview-wrap">
+          <video id="booth-video" class="booth-video" autoplay playsinline muted></video>
+          <canvas id="booth-canvas" class="booth-canvas is-hidden"></canvas>
+          <div class="countdown-badge is-hidden" id="countdown-badge">3</div>
+          <div class="flash-overlay" id="flash-overlay"></div>
+        </div>
+
+        <input id="boothFallbackInput" type="file" accept="image/*" capture="user" hidden />
+
+        <div class="booth-strip-slots" id="booth-slots">
+          <div class="slot">1</div>
+          <div class="slot">2</div>
+          <div class="slot">3</div>
+        </div>
+
+        <div class="booth-footer-tag">happy birthday sayangku 🎂</div>
+
+        <div class="booth-toolbar">
+          <select id="timer-select" class="timer-select" aria-label="Pilih timer">
+            <option value="3">Timer 3s</option>
+            <option value="5">Timer 5s</option>
+          </select>
+          <button type="button" class="btn btn-ghost" id="btn-switch-cam">Ganti Kamera</button>
+        </div>
+
+        <div class="booth-actions" id="booth-capture-actions">
+          <button type="button" class="btn btn-ghost" id="startBoothBtn">Aktifkan Kamera</button>
+          <button type="button" class="btn btn-primary" id="btn-snap">Ambil 3 Foto</button>
+        </div>
+
+        <div class="booth-actions is-hidden" id="booth-result-actions">
+          <button type="button" class="btn btn-primary" id="btn-download">Simpan Foto</button>
+          <button type="button" class="btn btn-ghost" id="btn-retake">Foto Ulang</button>
+        </div>
+
+        <p id="boothStatus" class="booth-status" aria-live="polite"></p>
+        <button type="button" class="text-link" id="btn-restart">Kembali ke Awal</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/slide2-voice.js"></script>
+  <script src="js/slide3-deck.js"></script>
+  <script src="js/slide4-game.js"></script>
+  <script src="js/slide6-booth.js"></script>
+  <script src="js/festive-bundle.js" defer></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
